@@ -10,23 +10,25 @@
     rel="stylesheet">
   <style>
     :root {
-      --bg1: #06141B;
-      --bg2: #16304a;
-      --glow: rgba(240, 190, 120, .18);
+      --bg1: #1a0a14;
+      --bg2: #2e1424;
+      --glow: rgba(255, 190, 170, .08);
       --hint: #a9bccb;
       --box: #b4283c;
       --rib: #f0cf94;
       --rib-d: #c9a366;
       --paper: #fbf3e4;
       --ink: #3b2a2a;
-      --s: min(340px, 70vw, 38vh);
+      --s: min(270px, 60vw, 29vh);
       --u: calc(var(--s) / 100);
       --h: calc(var(--s)*.62);
       --L: calc(var(--s) + 22px);
       --lh: calc(var(--s)*.17);
       --rw: calc(var(--s)*.15);
-      --nw: calc(var(--s)*.9);
-      --nh: calc(var(--s)*1.16);
+      --nw: calc(var(--s)*.88);
+      --nh: calc(var(--s)*1.12);
+      --zoom: 1;
+      --thick: 20px;
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
@@ -49,9 +51,9 @@
     }
 
     :root[data-theme="dark"] {
-      --bg1: #06141B;
-      --bg2: #16304a;
-      --glow: rgba(240, 190, 120, .18);
+      --bg1: #1a0a14;
+      --bg2: #2e1424;
+      --glow: rgba(255, 190, 170, .08);
       --hint: #a9bccb
     }
 
@@ -108,7 +110,7 @@
       width: 0;
       height: 0;
       transform-style: preserve-3d;
-      transform: translateY(46px) rotateX(-22deg) rotateY(-30deg);
+      transform: scale(var(--zoom)) translateY(46px) rotateX(-22deg) rotateY(-30deg);
       transition: transform .9s cubic-bezier(.3, .7, .2, 1), --rx .9s cubic-bezier(.3, .7, .2, 1), --ry .9s cubic-bezier(.3, .7, .2, 1)
     }
 
@@ -226,6 +228,7 @@
       transform: rotateZ(24deg)
     }
 
+
     .knot {
       position: absolute;
       width: calc(var(--s)*.075);
@@ -236,7 +239,6 @@
       background: radial-gradient(circle at 35% 30%, #fff3d6, var(--rib) 45%, var(--rib-d))
     }
 
-    /* Chat et fleurs */
     @property --rx {
       syntax: '<number>';
       inherits: true;
@@ -247,27 +249,6 @@
       syntax: '<number>';
       inherits: true;
       initial-value: -30
-    }
-
-    .pop {
-      position: absolute;
-      left: 0;
-      top: 0;
-      transform-style: preserve-3d;
-      opacity: 0;
-      transform: translate3d(calc(var(--x)*var(--u)), calc((var(--y) + 46)*var(--u)), calc(var(--z)*var(--u)));
-      transition: transform .5s ease-in, opacity .3s .2s
-    }
-
-    .open .pop {
-      opacity: 1;
-      transform: translate3d(calc(var(--x)*var(--u)), calc(var(--y)*var(--u)), calc(var(--z)*var(--u)));
-      transition: transform 1s cubic-bezier(.2, 1.5, .4, 1) var(--dl), opacity .3s var(--dl)
-    }
-
-    .bb {
-      transform-style: preserve-3d;
-      transform: rotateY(calc(var(--ry)*-1deg)) rotateX(calc(var(--rx)*-1deg))
     }
 
     /* Décorations */
@@ -282,6 +263,7 @@
       font-family: 'Dancing Script', cursive;
       font-weight: 700;
       font-size: calc(var(--s)*.07);
+      letter-spacing: -.06em;
       padding: .1em .55em;
       border-radius: 6px;
       border: 1px dashed var(--box);
@@ -322,14 +304,19 @@
       position: absolute;
       left: 0;
       top: 0;
-      width: calc(var(--s)*1.75);
-      height: calc(var(--s)*1.75);
-      margin: calc(var(--s)*-.875) 0 0 calc(var(--s)*-.875);
+      width: calc(var(--s)*2.7);
+      height: calc(var(--s)*2.7);
+      margin: calc(var(--s)*-1.35) 0 0 calc(var(--s)*-1.35);
       border-radius: 50%;
       transform: translateY(calc(var(--h)/2 + 1px)) rotateX(90deg);
-      border: calc(var(--s)*.014) dotted #fff3d6;
-      background: repeating-radial-gradient(circle, #f7d3da 0 calc(var(--s)*.05), #ee9fb0 calc(var(--s)*.05) calc(var(--s)*.1));
-      box-shadow: 0 0 0 calc(var(--s)*.02) rgba(255, 255, 255, .18)
+      background:
+        radial-gradient(circle, transparent 0 47%, #f0cf94 47% 49%, transparent 49% 50%),
+        radial-gradient(circle, transparent 0 81%, #f0cf94 81% 82.5%, transparent 82.5%),
+        radial-gradient(circle, #f9dbe1 0 40%, #ec9fb1 40% 60%, #d77a95 60% 80%, #c4637f 80% 100%);
+      box-shadow:
+        0 0 0 calc(var(--s)*.035) #b8485f,
+        0 0 0 calc(var(--s)*.05) #f0cf94,
+        0 calc(var(--s)*.04) calc(var(--s)*.12) rgba(0, 0, 0, .35)
     }
 
     .fx {
@@ -354,13 +341,10 @@
     }
 
     @keyframes tw {
-
-      0%,
-      100% {
+      0%, 100% {
         opacity: .4;
         transform: translate(-50%, -50%) scale(.8)
       }
-
       50% {
         opacity: 1;
         transform: translate(-50%, -30%) scale(1.15)
@@ -368,12 +352,9 @@
     }
 
     @keyframes twd {
-
-      0%,
-      100% {
+      0%, 100% {
         opacity: .08
       }
-
       50% {
         opacity: .3
       }
@@ -403,13 +384,10 @@
     }
 
     @keyframes tw2 {
-
-      0%,
-      100% {
+      0%, 100% {
         opacity: .15;
         transform: scale(.7)
       }
-
       50% {
         opacity: .9;
         transform: scale(1.2)
@@ -421,15 +399,12 @@
         opacity: 0;
         transform: translate(0, 0)
       }
-
       10% {
         opacity: .6
       }
-
       50% {
         transform: translate(26px, -55vh)
       }
-
       100% {
         opacity: 0;
         transform: translate(-18px, -115vh)
@@ -437,15 +412,19 @@
     }
 
     @media (prefers-reduced-motion:reduce) {
-
-      .sp,
-      .sky i,
-      .sky b {
+      .sp, .sky i, .sky b {
         animation: none
+      }
+      .world, .pivot, .note {
+        transition-duration: .01s;
+        transition-delay: 0s
+      }
+      .heart {
+        display: none
       }
     }
 
-    /* Le mot */
+    /* ===== Livre 3D ===== */
     .note {
       position: absolute;
       left: 0;
@@ -455,243 +434,317 @@
       margin: calc(var(--nh)/-2) 0 0 calc(var(--nw)/-2);
       transform-style: preserve-3d;
       opacity: 0;
-      transform: translate3d(0, calc(var(--h)*.12), 0) scale(.45);
-      transition: transform 1s cubic-bezier(.55, 0, .7, .4), opacity .4s .6s
+      transform: translate3d(0, calc(var(--h)*.12), 0) rotateY(0deg) rotateZ(0deg) scale(.42);
+      transition: transform .95s cubic-bezier(.55, 0, .7, .4), opacity .35s .55s
     }
 
     .open .note {
       opacity: 1;
-      transform: translate3d(0, calc(var(--h)/-2 + 26px - var(--nh)/2), 0) scale(1);
-      transition: transform 1.8s cubic-bezier(.2, 1.25, .35, 1) .9s, opacity .5s .9s
+      transform: translate3d(0, calc(var(--h)/-2 - 20px - var(--nh)/2), 0) rotateY(0deg) rotateZ(0deg) scale(1);
+      transition: transform 1.65s cubic-bezier(.2, 1.25, .35, 1) .85s, opacity .45s .85s
     }
 
-    .open .nf {
-      animation: sway 5s ease-in-out 2.8s infinite
+    .world:not(.open) .note,
+    .world:not(.open) .leaf,
+    .world:not(.open) .leaf .nf,
+    .world:not(.open) .leaf .nf2 {
+      transition: none
     }
 
-    @keyframes sway {
+    /* Couverture arrière fixe au fond de la reliure (z = 0) */
+    .book-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 3px 9px 9px 3px;
+      background: linear-gradient(155deg, #c6364d, var(--box) 48%, #771728);
+      box-shadow:
+        inset 0 0 0 2px rgba(240, 207, 148, .55),
+        inset 0 0 0 5px rgba(240, 207, 148, .22),
+        0 14px 32px rgba(0, 0, 0, .42);
+      transform: translateZ(0px)
+    }
 
-      0%,
-      100% {
-        transform: translateY(0) rotateZ(-.8deg)
-      }
+    /* Dos du livre : fixe, à la charnière (il ne suit pas les couvertures) */
+    .book-spine {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: var(--thick);
+      height: 100%;
+      transform-origin: 0 50%;
+      transform: translateZ(0px) rotateY(-90deg);
+      border-radius: 3px;
+      background: linear-gradient(180deg, #c6364d, var(--box) 50%, #771728);
+      box-shadow:
+        inset 0 1px 0 rgba(240, 207, 148, .65),
+        inset 0 -1px 0 rgba(240, 207, 148, .65);
+      pointer-events: none
+    }
 
-      50% {
-        transform: translateY(-7px) rotateZ(.8deg)
-      }
+    .book-spine::before {
+      content: '';
+      position: absolute;
+      left: 2px;
+      right: 2px;
+      top: 50%;
+      height: 1.5px;
+      margin-top: -.75px;
+      background: rgba(240, 207, 148, .75)
+    }
+
+    .book-spine span {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      white-space: nowrap;
+      transform: translate(-50%, -50%) rotate(-90deg);
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff3d6;
+      letter-spacing: .02em;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, .35)
+    }
+
+    /* Marque-page en ruban */
+    .ribbon {
+      position: absolute;
+      left: 38%;
+      top: 99%;
+      width: calc(var(--s)*.07);
+      height: calc(var(--s)*.38);
+      background: linear-gradient(90deg, #8e1424, #d64558 50%, #8e1424);
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 86%, 0 100%);
+      transform: translateZ(10px);
+      transform-origin: top center;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, .3);
+      pointer-events: none
+    }
+
+    .leaf {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      transform-origin: 0 50%;
+      transition: none
     }
 
     .nf,
-    .nb {
+    .nf2 {
       position: absolute;
       inset: 0;
-      border-radius: 4px;
+      border-radius: 2px 8px 8px 2px;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      background-color: var(--paper);
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .08 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"), linear-gradient(180deg, #fffaf0, #f5ebd7);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, .8) inset, 0 2px 4px rgba(0, 0, 0, .25), 0 16px 38px rgba(0, 0, 0, .4)
-    }
-
-    .nb {
-      transform: rotateY(180deg)
-    }
-
-    .stamp {
-      position: absolute;
-      right: calc(var(--s)*.06);
-      bottom: calc(var(--s)*.14);
-      width: calc(var(--s)*.17);
-      height: calc(var(--s)*.17);
-      border-radius: 50%;
-      border: calc(var(--s)*.009) solid rgba(190, 30, 55, .8);
-      box-shadow: inset 0 0 0 calc(var(--s)*.014) #fffaf0, inset 0 0 0 calc(var(--s)*.019) rgba(190, 30, 55, .55);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: rgba(190, 30, 55, .82);
-      transform: rotate(-14deg);
-      filter: url(#rough);
-      pointer-events: none
-    }
-
-    .stamp span {
-      font-size: calc(var(--s)*.085);
-      line-height: 1
-    }
-
-    .tape {
-      position: absolute;
-      top: calc(var(--s)*-.028);
-      left: 50%;
-      width: calc(var(--s)*.3);
-      height: calc(var(--s)*.07);
-      margin-left: calc(var(--s)*-.15);
-      transform: rotate(-3deg);
-      background: repeating-linear-gradient(135deg, rgba(244, 160, 180, .88) 0 calc(var(--s)*.014), rgba(255, 214, 222, .88) calc(var(--s)*.014) calc(var(--s)*.028));
-      box-shadow: 0 2px 4px rgba(0, 0, 0, .22);
-      clip-path: polygon(0 0, 100% 0, 98% 25%, 100% 50%, 98% 75%, 100% 100%, 0 100%, 2% 75%, 0 50%, 2% 25%);
-      pointer-events: none
-    }
-
-    .d {
-      position: absolute;
-      pointer-events: none;
-      font-style: normal;
-      line-height: 1
-    }
-
-    .d1 {
-      left: calc(var(--s)*.065);
-      top: calc(var(--s)*.075);
-      font-size: calc(var(--s)*.06);
-      color: #e58aa0;
-      transform: rotate(-15deg)
-    }
-
-    .d2 {
-      right: calc(var(--s)*.07);
-      top: calc(var(--s)*.075);
-      font-size: calc(var(--s)*.05);
-      color: #e0a63e;
-      transform: rotate(10deg)
-    }
-
-    .d3 {
-      right: calc(var(--s)*.125);
-      top: calc(var(--s)*.14);
-      font-size: calc(var(--s)*.03);
-      color: #e54a27;
-      transform: rotate(15deg)
-    }
-
-    .d4 {
-      left: calc(var(--s)*.055);
-      top: 42%;
-      font-size: calc(var(--s)*.035);
-      color: #f08aa0;
-      transform: rotate(-20deg)
-    }
-
-    .d5 {
-      right: calc(var(--s)*.055);
-      top: 50%;
-      font-size: calc(var(--s)*.035);
-      color: #e0a63e
-    }
-
-    .d6 {
-      left: calc(var(--s)*.065);
-      bottom: calc(var(--s)*.065);
-      font-size: calc(var(--s)*.06);
-      color: #e58aa0;
-      transform: rotate(10deg)
-    }
-
-    .d7 {
-      left: calc(var(--s)*.135);
-      bottom: calc(var(--s)*.1);
-      font-size: calc(var(--s)*.035);
-      color: #e54a27;
-      transform: rotate(-12deg)
-    }
-
-    .d8 {
-      right: calc(var(--s)*.25);
-      bottom: calc(var(--s)*.23);
-      font-size: calc(var(--s)*.03);
-      color: #e0a63e
-    }
-
-    .stamp small {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-weight: 600;
-      font-size: calc(var(--s)*.026);
-      letter-spacing: .18em;
-      margin-top: calc(var(--s)*.008)
-    }
-
-    .nf {
+      background-color: #fffaf1;
+      background: radial-gradient(ellipse at 50% 42%, #fffdf8 0%, #f6ead4 100%);
+      box-shadow:
+        inset 6px 0 10px -6px rgba(90, 18, 32, .22),
+        0 2px 7px rgba(0, 0, 0, .18);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: calc(var(--s)*.08) calc(var(--s)*.08) calc(var(--s)*.21);
+      padding: calc(var(--s)*.09) calc(var(--s)*.09) calc(var(--s)*.18);
       color: var(--ink)
     }
 
-    .nf::before {
+    .nf2 {
+      transform: rotateY(180deg);
+      border-radius: 8px 2px 2px 8px;
+      box-shadow:
+        inset -6px 0 10px -6px rgba(90, 18, 32, .22),
+        0 2px 7px rgba(0, 0, 0, .18)
+    }
+
+    .nf::before,
+    .nf2::before {
       content: '';
       position: absolute;
-      inset: calc(var(--s)*.03);
-      border: 1px solid rgba(180, 40, 60, .38);
+      inset: calc(var(--s)*.032);
+      border: 1px solid rgba(180, 40, 60, .24);
       border-radius: 2px;
       pointer-events: none
     }
 
-    .nf::after {
+    .nf::after,
+    .nf2::after {
       content: '';
       position: absolute;
-      inset: calc(var(--s)*.04);
-      border: 1px solid rgba(180, 40, 60, .16);
+      inset: calc(var(--s)*.042);
+      border: 1px solid rgba(180, 40, 60, .11);
       border-radius: 2px;
       pointer-events: none
     }
 
-    .nf h2 {
+    /* Couverture avant */
+    .nf.cov {
+      inset: 0;
+      border-radius: 3px 9px 9px 3px;
+      background: linear-gradient(155deg, #c6364d, var(--box) 48%, #771728);
+      color: #f6dcc0;
+      box-shadow:
+        inset 0 0 0 2px rgba(240, 207, 148, .65),
+        inset 0 0 0 5px rgba(240, 207, 148, .22),
+        0 6px 14px rgba(0, 0, 0, .28)
+    }
+
+    .nf.cov::before {
+      border-color: rgba(240, 207, 148, .7)
+    }
+
+    .nf.cov::after {
+      border-color: rgba(240, 207, 148, .35)
+    }
+
+    .nf.cov h2 {
+      color: #fbe7b5;
+      text-decoration: none;
       font-family: 'Dancing Script', cursive;
       font-weight: 700;
-      font-size: calc(var(--s)*.092);
+      font-size: calc(var(--s)*.17);
+      letter-spacing: .01em;
+      line-height: 1.15;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, .3);
+      margin: calc(var(--s)*.03) 0
+    }
+
+    .nf.cov p {
+      color: #f6dcc0;
+      font-style: italic;
+      font-size: calc(var(--s)*.055);
+      letter-spacing: -.02em;
+      word-spacing: .05em;
+      line-height: 1.3;
+      margin: 0 0 calc(var(--s)*.03)
+    }
+
+    .nf.cov .orn {
+      color: #f0cf94;
+      font-size: calc(var(--s)*.065)
+    }
+
+    .cov-orn {
+      display: block;
+      color: #f0cf94;
+      font-size: calc(var(--s)*.052);
+      letter-spacing: .3em;
+      margin-bottom: calc(var(--s)*.03)
+    }
+
+    /* Petit chat dessiné sur la couverture */
+    .cov-orn-svg {
+      display: block;
+      width: calc(var(--s)*.42);
+      height: auto;
+      margin: 0 auto calc(var(--s)*.02)
+    }
+
+    .doodle {
+      width: calc(var(--s)*.34);
+      height: auto;
+      fill: none;
+      stroke: #fbe7b5;
+      stroke-width: 1.6;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+      margin: calc(var(--s)*.01) auto calc(var(--s)*.03);
+      display: block
+    }
+
+    .nf h2,
+    .nf2 h2 {
+      font-family: 'Dancing Script', cursive;
+      font-weight: 700;
+      font-size: calc(var(--s)*.088);
+      letter-spacing: -.06em;
       line-height: 1.1;
-      margin: 0;
+      margin: 0 0 calc(var(--s)*.02);
       color: var(--box);
-      text-decoration: underline wavy rgba(180, 40, 60, .35);
+      text-decoration: underline wavy rgba(180, 40, 60, .32);
       text-decoration-thickness: calc(var(--s)*.005);
-      text-underline-offset: calc(var(--s)*.016)
+      text-underline-offset: calc(var(--s)*.015)
     }
 
     .orn {
       display: block;
-      margin: calc(var(--s)*.015) 0 calc(var(--s)*.035);
+      margin: calc(var(--s)*.02) 0 calc(var(--s)*.04);
       color: var(--box);
-      font-size: calc(var(--s)*.04);
+      font-size: calc(var(--s)*.038);
       opacity: .85
     }
 
-    .nf p {
+    .nf p,
+    .nf2 p {
       font-family: 'Cormorant Garamond', Georgia, serif;
       font-weight: 600;
-      font-size: calc(var(--s)*.052);
-      line-height: 1.38;
-      margin: 0 0 calc(var(--s)*.025)
+      font-size: calc(var(--s)*.05);
+      letter-spacing: -.02em;
+      word-spacing: .05em;
+      line-height: 1.35;
+      margin: 0 0 calc(var(--s)*.04)
     }
 
-    .nf .sg {
-      margin-top: calc(var(--s)*.015);
+    .sg {
+      margin-top: calc(var(--s)*.02);
       font-family: 'Dancing Script', cursive;
       font-weight: 700;
-      font-size: calc(var(--s)*.058);
+      font-size: calc(var(--s)*.056);
+      letter-spacing: -.04em;
       color: var(--box);
-      line-height: 1.15
+      line-height: 1.1
     }
 
-    .hint {
+    /* Numéros de page */
+    .folio {
       position: absolute;
-      left: 0;
-      right: 0;
-      text-align: center;
-      bottom: calc(30px + env(safe-area-inset-bottom, 0px));
-      margin: 0;
-      color: var(--hint);
-      font-size: 1.2rem;
-      pointer-events: none;
-      transition: opacity .5s
+      bottom: calc(var(--s)*.062);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: calc(var(--s)*.046);
+      color: var(--ink);
+      opacity: .72
     }
 
-    .opened .hint {
-      opacity: 0
+    .nf .folio {
+      right: calc(var(--s)*.078)
+    }
+
+    .nf2 .folio {
+      left: calc(var(--s)*.078);
+      right: auto
+    }
+
+    /* Papier vieilli avec taches d'encre (pages intérieures uniquement) */
+    .nf:not(.cov),
+    .nf2 {
+      background:
+        radial-gradient(circle at 18% 24%, rgba(110, 70, 35, .13) 0 5%, transparent 6.5%),
+        radial-gradient(ellipse at 84% 78%, rgba(90, 50, 30, .16) 0 3.5%, transparent 5%),
+        radial-gradient(circle at 70% 16%, rgba(60, 35, 20, .10) 0 2%, transparent 3%),
+        radial-gradient(ellipse at center, transparent 58%, rgba(140, 95, 50, .22) 100%),
+        radial-gradient(ellipse at 50% 42%, #fffdf8 0%, #f3e4c4 100%);
+    }
+
+    /* Animation de page tournée */
+    .bk-f {
+      animation: bkF .95s cubic-bezier(.45, .05, .25, 1) forwards
+    }
+
+    .bk-b {
+      animation: bkB .95s cubic-bezier(.45, .05, .25, 1) forwards
+    }
+
+    @keyframes bkF {
+      0% { transform: translateZ(var(--zs)) rotateY(0deg) }
+      50% { transform: translateZ(var(--lift)) rotateY(-90deg) }
+      100% { transform: translateZ(var(--ze)) rotateY(-180deg) }
+    }
+
+    @keyframes bkB {
+      0% { transform: translateZ(var(--zs)) rotateY(-180deg) }
+      50% { transform: translateZ(var(--lift)) rotateY(-90deg) }
+      100% { transform: translateZ(var(--ze)) rotateY(0deg) }
     }
 
     .heart {
@@ -705,32 +758,133 @@
     }
 
     @keyframes rise {
-      0% {
-        transform: translate(0, 0) scale(.3);
-        opacity: 0
-      }
+      0% { transform: translate(0, 0) scale(.3); opacity: 0 }
+      12% { opacity: 1 }
+      100% { transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r)); opacity: 0 }
+    }
 
-      12% {
-        opacity: 1
-      }
+    /* Contrôle de zoom en bas à droite */
+    .zoom-bar {
+      position: fixed;
+      right: calc(18px + env(safe-area-inset-right, 0px));
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 7px;
+      border-radius: 8px;
+      background: rgba(16, 24, 36, .72);
+      border: 1px solid rgba(240, 207, 148, .28);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .35);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px)
+    }
 
-      100% {
-        transform: translate(var(--x), var(--y)) scale(1) rotate(var(--r));
-        opacity: 0
+    :root[data-theme="light"] .zoom-bar {
+      background: rgba(255, 249, 240, .82);
+      border-color: rgba(180, 40, 60, .22)
+    }
+
+    @media (prefers-color-scheme:light) {
+      :root:not([data-theme="dark"]) .zoom-bar {
+        background: rgba(255, 249, 240, .82);
+        border-color: rgba(180, 40, 60, .22)
       }
     }
 
-    @media (prefers-reduced-motion:reduce) {
+    .zoom-btn {
+      width: 28px;
+      height: 28px;
+      border: 0;
+      border-radius: 6px;
+      background: rgba(180, 40, 60, .88);
+      color: #fff8ea;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      line-height: 1;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform .15s ease, background .15s ease
+    }
 
-      .world,
-      .pivot,
-      .note {
-        transition-duration: .01s;
-        transition-delay: 0s
+    .zoom-btn:hover {
+      background: #c83349;
+      transform: scale(1.06)
+    }
+
+    .zoom-btn:active {
+      transform: scale(.95)
+    }
+
+    .zoom-val {
+      min-width: 44px;
+      height: 28px;
+      padding: 0 6px;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      color: #fbe7b5;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: .03em;
+      cursor: pointer
+    }
+
+    :root[data-theme="light"] .zoom-val {
+      color: #5a1220
+    }
+
+    @media (prefers-color-scheme:light) {
+      :root:not([data-theme="dark"]) .zoom-val {
+        color: #5a1220
       }
+    }
 
-      .heart {
-        display: none
+
+    /* ===== Ajouts : pétales, lueur, compteur de feuilles ===== */
+    .petals {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0
+    }
+
+    .petals span {
+      position: absolute;
+      top: -8vh;
+      opacity: 0;
+      animation: fall var(--d) linear infinite;
+      animation-delay: var(--delay);
+      will-change: transform
+    }
+
+    @keyframes fall {
+      0% { transform: translate3d(0, 0, 0) rotate(0deg); opacity: 0 }
+      10% { opacity: .85 }
+      50% { transform: translate3d(var(--sway), 55vh, 0) rotate(180deg) }
+      90% { opacity: .85 }
+      100% { transform: translate3d(calc(var(--sway) * -1), 112vh, 0) rotate(360deg); opacity: 0 }
+    }
+
+    .nf.cov h2 {
+      animation: glow 4s ease-in-out infinite
+    }
+
+    @keyframes glow {
+      0%, 100% { text-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 0 0 rgba(255, 220, 160, 0) }
+      50% { text-shadow: 0 2px 4px rgba(0, 0, 0, .3), 0 0 14px rgba(255, 220, 160, .55) }
+    }
+
+    @media (prefers-reduced-motion:reduce) {
+      .petals span, .nf.cov h2 {
+        animation: none;
+        opacity: .5
       }
     }
   </style>
@@ -738,24 +892,152 @@
 
 <body>
   <div class="sky" id="sky"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
   <div class="stage" id="stage" tabindex="0" role="button" aria-label="Ouvrir la boîte" aria-expanded="false">
     <div class="ground"></div>
     <div class="world" id="world">
       <div id="box"></div>
       <div class="rug"></div>
       <div class="note">
-        <div class="nf">
-          <div class="tape"></div>
-          <i class="d d1">✿</i><i class="d d2">✦</i><i class="d d3">♥</i>
-          <i class="d d6">✿</i><i class="d d7">♥</i><i class="d d8">✦</i>
-          <h2>Ma petite Nessou !</h2>
-          <span class="orn">♥</span>
-          <p>Un amour qui s'est envolé, mais des souvenirs qui resteront gravés à jamais.</p>
-          <p>Je ne regrette pas notre histoire, seulement certaines de mes erreurs. ❤️</p>
-          <span class="sg">Avec tendresse</span>
-          <div class="stamp"><span>♥</span><small>MERCI</small></div>
+        <div class="book-back"></div>
+        <div class="book-spine"><span>Pour Nessou ♥</span></div>
+        <div class="ribbon"></div>
+        <div class="leaf">
+          <div class="nf cov">
+            <svg class="cov-orn-svg" viewBox="0 0 120 20" aria-hidden="true"><path style="fill:#fbe7b5;stroke:none" d="M18,2 Q18,10 26,10 Q18,10 18,18 Q18,10 10,10 Q18,10 18,2Z"/><path style="fill:#fbe7b5;stroke:none" d="M102,2 Q102,10 110,10 Q102,10 102,18 Q102,10 94,10 Q102,10 102,2Z"/><path style="fill:#ffb3c6;stroke:none" transform="translate(44,0) scale(0.2)" d="M60,80 C20,55 10,35 10,25 C10,12 22,5 34,5 C44,5 54,12 60,22 C66,12 76,5 86,5 C98,5 110,12 110,25 C110,35 100,55 60,80Z"/><path style="fill:#ffb3c6;stroke:none" transform="translate(56,0) scale(0.2)" d="M60,80 C20,55 10,35 10,25 C10,12 22,5 34,5 C44,5 54,12 60,22 C66,12 76,5 86,5 C98,5 110,12 110,25 C110,35 100,55 60,80Z"/></svg>
+            <svg class="doodle" viewBox="0 0 120 90" aria-hidden="true"><path style="fill:rgba(255,179,198,.35);stroke:#fbe7b5;stroke-width:2.2" d="M60,80 C20,55 10,35 10,25 C10,12 22,5 34,5 C44,5 54,12 60,22 C66,12 76,5 86,5 C98,5 110,12 110,25 C110,35 100,55 60,80Z"/><path style="fill:#fbe7b5;stroke:none" d="M16,15 Q16,22 23,22 Q16,22 16,29 Q16,22 9,22 Q16,22 16,15Z"/><path style="fill:#fbe7b5;stroke:none" d="M104,14 Q104,20 110,20 Q104,20 104,26 Q104,20 98,20 Q104,20 104,14Z"/><path style="fill:#fbe7b5;stroke:none" d="M12,61.5 Q12,66 16.5,66 Q12,66 12,70.5 Q12,66 7.5,66 Q12,66 12,61.5Z"/><path style="fill:#fbe7b5;stroke:none" d="M108,61.5 Q108,66 112.5,66 Q108,66 108,70.5 Q108,66 103.5,66 Q108,66 108,61.5Z"/></svg>
+            <h2>Pour Nessou</h2>
+            <p>Ce petit livre est pour toi. Je n'arrive pas toujours à te dire ces choses à voix haute, alors je les écris ici.</p>
+            <span class="orn">♥</span>
+          </div>
+          <div class="nf nf2"><span class="folio">1</span>
+            <h2>Ma Nessou</h2>
+            <span class="orn">♥</span>
+            <p>Il y a des personnes qu'on remarque tout de suite, et d'autres qu'on découvre petit à petit. Tu fais partie de la deuxième catégorie. C'est sans doute pour ça que tu m'as tant marqué.</p>
+            <span class="sg">Avec tout mon amour</span>
+          </div>
         </div>
-        <div class="nb"></div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">2</span>
+            <h2>Ce matin</h2>
+            <span class="orn">♥</span>
+            <p>J'espère que ton réveil a été doux, et que tu as pu prendre un moment pour toi.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">3</span>
+            <h2>Une pause</h2>
+            <span class="orn">♥</span>
+            <p>Tu portes beaucoup de choses sans jamais te plaindre. Aujourd'hui, pose-les un instant. Tu n'as pas à tout porter seule.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">4</span>
+            <h2>Ta lumière</h2>
+            <span class="orn">♥</span>
+            <p>Tu mets les gens à l'aise sans même t'en rendre compte. Je l'ai remarqué bien avant de te le dire, et je l'admire toujours.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">5</span>
+            <h2>Ta gentillesse</h2>
+            <span class="orn">♥</span>
+            <p>Tu donnes souvent sans rien attendre en retour, et tu ne t'en vantes jamais. Je voulais que tu saches que cela compte beaucoup pour moi.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">6</span>
+            <h2>Tu as le droit</h2>
+            <span class="orn">♥</span>
+            <p>Tu as le droit d'être fatiguée, d'avoir des jours sans énergie, et de dire non. Être forte ne veut pas dire tout porter seule.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">7</span>
+            <h2>Chaque pas</h2>
+            <span class="orn">♥</span>
+            <p>Certains jours, avancer demande un courage que personne ne voit. Tu continues quand même, et c'est admirable.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">8</span>
+            <h2>Ton rire</h2>
+            <span class="orn">♥</span>
+            <p>Ton rire a quelque chose qui fait du bien. Quand il éclate, l'ambiance change, et tout semble plus léger.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">9</span>
+            <h2>Pour toi</h2>
+            <span class="orn">♥</span>
+            <p>Ce petit livre ne contient que des mots sincères. Si tu ne devais en retenir qu'un : tu comptes, vraiment.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">10</span>
+            <h2>Tes rêves</h2>
+            <span class="orn">♥</span>
+            <p>Ne laisse pas la peur décider à ta place. Tu peux aller très loin, et j'espère voir chacune de tes réussites, même les petites.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">11</span>
+            <h2>Le monde</h2>
+            <span class="orn">♥</span>
+            <p>Le monde a besoin de gens doux et courageux comme toi. Tu en fais partie.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">12</span>
+            <h2>Une étoile</h2>
+            <span class="orn">♥</span>
+            <p>Tu brilles plus que tu ne le penses. J'ai eu la chance de le voir de près.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">13</span>
+            <h2>Nos souvenirs</h2>
+            <span class="orn">♥</span>
+            <p>Je garde précieusement certains moments simples, qui me reviennent souvent. Ils resteront une part de moi.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">14</span>
+            <h2>Merci</h2>
+            <span class="orn">♥</span>
+            <p>Merci d'être exactement qui tu es. Tu n'as jamais eu besoin de changer pour que je sois heureux de t'avoir connue.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">15</span>
+            <h2>Ta douceur</h2>
+            <span class="orn">♥</span>
+            <p>Ne laisse jamais le monde te rendre dure. Ta douceur est ta plus grande force, même si elle ne se voit pas toujours.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">16</span>
+            <h2>Un jour à la fois</h2>
+            <span class="orn">♥</span>
+            <p>Tu n'as pas besoin de tout régler aujourd'hui. Traverse cette journée, puis la suivante, doucement.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">17</span>
+            <h2>Une promesse</h2>
+            <span class="orn">♥</span>
+            <p>Je te souhaite des journées légères et des nuits calmes. Si un jour tu as besoin de quelqu'un, tu peux compter sur moi.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">18</span>
+            <h2>Ce qui t'attend</h2>
+            <span class="orn">♥</span>
+            <p>De belles choses t'attendent, et tu les mérites toutes. Je te souhaite de les vivre pleinement.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">19</span>
+            <h2>Encore</h2>
+            <span class="orn">♥</span>
+            <p>Continue de sourire. Ça te va si bien, et chaque fois, mon cœur fait un petit saut.</p>
+          </div>
+        </div>
+        <div class="leaf">
+          <div class="nf"><span class="folio">20</span>
+            <h2>Pour finir</h2>
+            <span class="orn">♥</span>
+            <p>Tu mérites tout le bonheur du monde, Nessou. Je te le souhaite de tout mon cœur.</p>
+          </div>
+          <div class="nf nf2"><span class="folio">21</span>
+            <h2>Avec tendresse</h2>
+            <span class="orn">♥</span>
+            <p>Prends soin de toi. N'oublie jamais que tu es profondément aimée.</p>
+            <div class="clock" style="display:flex;gap:10px;justify-content:center;font-size:1.05em;margin-top:6px"><span><b id="cd-d">--</b><br><small>jours</small></span><span><b id="cd-h">--</b><br><small>heures</small></span><span><b id="cd-m">--</b><br><small>min</small></span><span><b id="cd-s">--</b><br><small>sec</small></span></div>
+          </div>
+        </div>
       </div>
       <div class="pivot">
         <div class="lid" id="lid">
@@ -774,15 +1056,21 @@
       </div>
     </div>
   </div>
+
+  <div class="zoom-bar" id="zoomBar" role="group" aria-label="Contrôle du zoom">
+    <button type="button" class="zoom-btn" id="zoomOut" aria-label="Dézoomer">−</button>
+    <button type="button" class="zoom-val" id="zoomReset" title="Réinitialiser le zoom">100%</button>
+    <button type="button" class="zoom-btn" id="zoomIn" aria-label="Zoomer">+</button>
+  </div>
+
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <filter id="rough">
       <feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" result="n" />
       <feDisplacementMap in="SourceGraphic" in2="n" scale="2.5" />
     </filter>
   </svg>
-  <p class="hint" id="hint"> · Touche la boîte pour l’ouvrir · Même si les jours passent, je te souhaite une belle journée. Prends soin de toi. ❤️</p>
 
-  <script>
+<script>
     (function () {
       var shade = [1, .8, .62, .84];
       function face(parent, w, h, tf, cls, filt) {
@@ -801,7 +1089,7 @@
         });
       }
       var box = document.getElementById('box'), lid = document.getElementById('lid');
-      var hs = '<b class="stk a">♥</b><b class="stk b">✦</b><b class="stk c">✿</b>';
+      var hs = '<b class="stk a">♥</b><b class="stk b">✦</b><b class="stk c">✦</b>';
       sides(box, 'var(--s)', 'var(--h)', ['<b class="lbl">Pour Nessou ♥</b>' + hs, hs, '<b class="lbl">Avec amour ✦</b>' + hs, hs]);
       face(box, 'var(--s)', 'var(--s)', 'rotateX(-90deg) translateZ(calc(var(--h) / 2))', 'floor', .5);
       face(box, 'var(--s)', 'var(--s)', 'rotateX(90deg) translateZ(calc(var(--h) / -2 + 3px))', 'floor', .7);
@@ -809,13 +1097,80 @@
       face(lid, 'var(--L)', 'var(--L)', 'rotateX(90deg) translateZ(calc(var(--lh) / 2))', 'top', 1.12);
       face(lid, 'var(--L)', 'var(--L)', 'rotateX(-90deg) translateZ(calc(var(--lh) / 2))', 'under', .8);
 
+      // ----- Construction du livre -----
+      var bookNote = document.querySelector('.note');
+      var leaves = Array.prototype.slice.call(document.querySelectorAll('.leaf'));
+      var NL = leaves.length;
+      var THICK = 20;   // épaisseur totale du livre (px)
+      var TURNED = 0;   // nombre de feuilles tournées (à gauche)
+
+      // Position en profondeur (Z) de chaque feuille.
+      // Côté droit (fermé) : la couverture (feuille 0) est au-dessus, la dernière feuille au fond.
+      // Côté gauche (ouvert) : la première feuille tournée est au fond, la dernière est au-dessus.
+      var cfg = leaves.map(function (_, i) {
+        var t = NL > 1 ? i / (NL - 1) : 0;   // 0 pour la couverture, 1 pour la dernière feuille
+        return {
+          zRest: (THICK - 1) - t * (THICK - 3),
+          zTurned: 1 + t * (THICK - 3)
+        };
+      });
+
+      // Dos du livre : fixe à la charnière, à l'épaisseur totale
+      var spine = document.querySelector('.book-spine');
+      spine.style.width = THICK + 'px';
+      spine.style.transform = 'translateZ(0px) rotateY(-90deg)';
+
+      // Face avant (A) et arrière (B) de chaque feuille, légèrement décalées pour éviter le z-fighting
+      leaves.forEach(function (leaf) {
+        var A = leaf.querySelector('.nf:not(.nf2)');
+        var B = leaf.querySelector('.nf2');
+        if (A) A.style.transform = 'translateZ(0.6px)';
+        if (B) B.style.transform = 'translateZ(-0.6px) rotateY(180deg)';
+      });
+
+      function layout() {
+        for (var i = 0; i < NL; i++) {
+          leaves[i].style.transform = i < TURNED
+            ? 'translateZ(' + cfg[i].zTurned + 'px) rotateY(-180deg)'
+            : 'translateZ(' + cfg[i].zRest + 'px) rotateY(0deg)';
+        }
+      }
+
+      function turn(d) {
+        if ((d > 0 && TURNED >= NL) || (d < 0 && TURNED <= 0)) return;
+        var idx = d > 0 ? TURNED : TURNED - 1;
+        var c = cfg[idx];
+        var el = leaves[idx];
+        var zs = d > 0 ? c.zRest : c.zTurned;
+        var ze = d > 0 ? c.zTurned : c.zRest;
+        el.style.setProperty('--zs', zs + 'px');
+        el.style.setProperty('--ze', ze + 'px');
+        el.style.setProperty('--lift', (Math.max(zs, ze) + 14) + 'px');
+        TURNED += d;
+        el.classList.remove('bk-f', 'bk-b');
+        void el.offsetWidth;
+        el.classList.add(d > 0 ? 'bk-f' : 'bk-b');
+        layout();
+        setTimeout(function () { el.classList.remove('bk-f', 'bk-b'); }, 980);
+      }
+
+      function resetBook() {
+        TURNED = 0;
+        leaves.forEach(function (l) { l.classList.remove('bk-f', 'bk-b'); });
+        layout();
+      }
+      layout();
+
       var stage = document.getElementById('stage'), world = document.getElementById('world');
+      var onBook = false;
       (function () {
-        var sym = ['✦', '♥', '✿', '★', '♥', '✦'], col = ['#ff8fa3', '#ffd479', '#ffffff', '#ffb3c6', '#ffe3a3', '#c9b6ff'];
+        var sym = ['✦', '♥', '✦', '★', '♥', '✦'], col = ['#ff8fa3', '#ffd479', '#ffffff', '#ffb3c6', '#ffe3a3', '#c9b6ff'];
         for (var i = 0; i < 20; i++) {
           var a = Math.random() * 6.283, r = 62 + Math.random() * 34, f = document.createElement('div');
           f.className = 'fx';
-          f.style.setProperty('--x', Math.cos(a) * r); f.style.setProperty('--z', Math.sin(a) * r); f.style.setProperty('--y', -75 + Math.random() * 105);
+          f.style.setProperty('--x', Math.cos(a) * r);
+          f.style.setProperty('--z', Math.sin(a) * r);
+          f.style.setProperty('--y', -75 + Math.random() * 105);
           f.innerHTML = '<div class="bb"><span class="sp" style="color:' + col[i % 6] + ';font-size:' + (4 + Math.random() * 5) + 'em;animation-delay:' + (-Math.random() * 4) + 's">' + sym[i % 6] + '</span></div>';
           world.appendChild(f);
         }
@@ -834,8 +1189,46 @@
           sky.appendChild(h);
         }
       })();
-      var rx = -22, ry = -30, sx = 0, sy = 0, drag = false, moved = 0, last = null;
+
+      var rx = -22, ry = -30, zoom = 1, drag = false, moved = 0, last = null;
       var pauseUntil = 0, lastT = performance.now();
+      var zoomValEl = document.getElementById('zoomReset');
+
+      function apply() {
+        world.style.transform = 'scale(' + zoom + ') translateY(46px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)';
+        world.style.setProperty('--rx', rx);
+        world.style.setProperty('--ry', ry);
+        if (zoomValEl) zoomValEl.textContent = Math.round(zoom * 100) + '%';
+      }
+
+      function setZoom(next) {
+        zoom = Math.max(0.6, Math.min(1.85, Math.round(next * 20) / 20));
+        world.classList.add('drag');
+        apply();
+        clearTimeout(setZoom._t);
+        setZoom._t = setTimeout(function () {
+          if (!drag) world.classList.remove('drag');
+        }, 120);
+      }
+
+      document.getElementById('zoomIn').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setZoom(zoom + 0.15);
+      });
+      document.getElementById('zoomOut').addEventListener('click', function (e) {
+        e.stopPropagation();
+        setZoom(zoom - 0.15);
+      });
+      zoomValEl.addEventListener('click', function (e) {
+        e.stopPropagation();
+        setZoom(1);
+      });
+
+      stage.addEventListener('wheel', function (e) {
+        e.preventDefault();
+        setZoom(zoom + (e.deltaY < 0 ? 0.1 : -0.1));
+      }, { passive: false });
+
       function tick(t) {
         var dt = Math.min(50, t - lastT); lastT = t;
         if (!world.classList.contains('open') && !drag && t > pauseUntil) {
@@ -845,7 +1238,7 @@
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
-      function apply() {world.style.transform = 'translateY(46px) rotateX(' + rx + 'deg) rotateY(' + ry + 'deg)'; world.style.setProperty('--rx', rx); world.style.setProperty('--ry', ry)}
+
       var colors = ['#ff6b81', '#ffd6a5', '#ffffff', '#f0cf94', '#e54a27'];
       function burst() {
         var r = stage.getBoundingClientRect(), cx = r.width / 2, cy = r.height * .42;
@@ -861,31 +1254,107 @@
           h.style.setProperty('--d', (2.2 + Math.random() * 1.6) + 's');
           h.style.animationDelay = (Math.random() * .5) + 's';
           document.body.appendChild(h);
-          setTimeout(function (el) {el.remove()}, 4500, h);
+          setTimeout(function (el) { el.remove(); }, 4500, h);
         }
       }
+
       function toggle() {
         var open = world.classList.toggle('open');
         document.body.classList.toggle('opened', open);
         stage.setAttribute('aria-expanded', open);
         stage.setAttribute('aria-label', open ? 'Fermer la boîte' : 'Ouvrir la boîte');
-        if (open) {world.classList.remove('drag'); rx = -14; ry = -6 + 360 * Math.round((ry + 6) / 360); apply(); setTimeout(burst, 1500)} else {pauseUntil = performance.now() + 2000}
+        if (open) {
+          world.classList.remove('drag');
+          rx = 0;
+          ry = 360 * Math.round(ry / 360);
+          apply();
+          setTimeout(burst, 1500);
+        } else {
+          resetBook();
+          pauseUntil = performance.now() + 2000;
+        }
       }
-      stage.addEventListener('pointerdown', function (e) {drag = true; moved = 0; last = [e.clientX, e.clientY]; world.classList.add('drag'); stage.setPointerCapture(e.pointerId)});
+
+      stage.addEventListener('pointerdown', function (e) {
+        if (e.target.closest && e.target.closest('.zoom-bar')) return;
+        onBook = !!(e.target.closest && e.target.closest('.note'));
+        drag = true; moved = 0; last = [e.clientX, e.clientY];
+        world.classList.add('drag');
+        stage.setPointerCapture(e.pointerId);
+      });
       stage.addEventListener('pointermove', function (e) {
         if (!drag) return;
         var dx = e.clientX - last[0], dy = e.clientY - last[1];
         last = [e.clientX, e.clientY]; moved += Math.abs(dx) + Math.abs(dy);
         ry += dx * .45; rx = Math.max(-70, Math.min(12, rx - dy * .35)); apply();
       });
-      function end() {if (!drag) return; drag = false; pauseUntil = performance.now() + 1500; world.classList.remove('drag'); if (moved < 8) toggle()}
+      function end(e) {
+        if (!drag) return;
+        drag = false; pauseUntil = performance.now() + 1500; world.classList.remove('drag');
+        if (moved < 8) {
+          if (onBook && world.classList.contains('open')) {
+            var r = bookNote.getBoundingClientRect();
+            turn(e.clientX > r.left + r.width / 2 ? 1 : -1);
+          } else toggle();
+        }
+      }
       stage.addEventListener('pointerup', end);
-      stage.addEventListener('pointercancel', function () {drag = false; world.classList.remove('drag')});
+      stage.addEventListener('pointercancel', function () { drag = false; world.classList.remove('drag'); });
       stage.addEventListener('keydown', function (e) {
-        if (e.key === 'Enter' || e.key === ' ') {e.preventDefault(); toggle()}
-        if (e.key === 'ArrowLeft') {ry -= 15; apply()} if (e.key === 'ArrowRight') {ry += 15; apply()}
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+        if (e.key === 'ArrowLeft') { ry -= 15; apply(); }
+        if (e.key === 'ArrowRight') { ry += 15; apply(); }
+        if (e.key === '+' || e.key === '=') { setZoom(zoom + 0.15); }
+        if (e.key === '-') { setZoom(zoom - 0.15); }
       });
     })();
+  </script>
+<script>
+  (function () {
+    var pad = function (n) { return n < 10 ? '0' + n : '' + n; };
+    function target() {
+      var now = new Date(), y = now.getFullYear();
+      var t = new Date(y, 6, 3);
+      if (t <= now) t = new Date(y + 1, 6, 3);
+      return t;
+    }
+    var goal = target();
+    function tick() {
+      var now = new Date();
+      if (now >= goal) goal = target();
+      var diff = Math.max(0, goal - now);
+      var d = Math.floor(diff / 86400000);
+      var h = Math.floor(diff / 3600000) % 24;
+      var m = Math.floor(diff / 60000) % 60;
+      var s = Math.floor(diff / 1000) % 60;
+      document.getElementById('cd-d').textContent = d;
+      document.getElementById('cd-h').textContent = pad(h);
+      document.getElementById('cd-m').textContent = pad(m);
+      document.getElementById('cd-s').textContent = pad(s);
+    }
+    tick();
+    setInterval(tick, 1000);
+  })();
+  </script>
+<script>
+  (function () {
+    // Pétales et cœurs qui tombent doucement
+    var box = document.getElementById('petals');
+    var glyphs = ['♥', '✦', '♥', '·', '❀'];
+    var colors = ['#ffb3c6', '#ffd479', '#ff8fa3', '#fff', '#c9b6ff'];
+    for (var i = 0; i < 22; i++) {
+      var el = document.createElement('span');
+      el.textContent = glyphs[i % glyphs.length];
+      el.style.left = (Math.random() * 100) + 'vw';
+      el.style.fontSize = (9 + Math.random() * 12) + 'px';
+      el.style.color = colors[i % colors.length];
+      el.style.setProperty('--d', (14 + Math.random() * 16) + 's');
+      el.style.setProperty('--delay', (-Math.random() * 30) + 's');
+      el.style.setProperty('--sway', (20 + Math.random() * 60) + 'px');
+      box.appendChild(el);
+    }
+
+  })();
   </script>
 </body>
 
